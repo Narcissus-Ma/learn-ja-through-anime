@@ -1,0 +1,94 @@
+@import '../../assets/styles/variables.less';
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.header {
+  border: 1px solid @cardBorder;
+  background: @card;
+  border-radius: 18px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 16px;
+  box-shadow:
+    0 10px 30px rgba(16, 24, 40, 0.08),
+    0 2px 6px rgba(16, 24, 40, 0.06);
+}
+
+.coverWrap {
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(16, 24, 40, 0.04);
+  border: 1px solid rgba(16, 24, 40, 0.08);
+  aspect-ratio: 2 / 3;
+}
+
+.cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.meta {
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+}
+
+.summary {
+  margin: 10px 0 0;
+  color: @muted;
+}
+
+.metaRow {
+  margin-top: 10px;
+}
+
+.muted {
+  color: @muted;
+}
+
+.tags {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.animeTag {
+  margin-inline-end: 0;
+  border-radius: 999px;
+  background: rgba(47, 111, 235, 0.08);
+  border-color: rgba(47, 111, 235, 0.18);
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 12px;
+}
+
+.empty {
+  padding: 32px 0;
+}
+
+@media (max-width: 720px) {
+  .header {
+    grid-template-columns: 1fr;
+  }
+
+  .coverWrap {
+    aspect-ratio: 16 / 9;
+  }
+
+  .filters {
+    grid-template-columns: 1fr;
+  }
+}

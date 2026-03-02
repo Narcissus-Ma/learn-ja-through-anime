@@ -1,0 +1,66 @@
+@import '../../../assets/styles/variables.less';
+
+.root {
+  height: 64px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background:
+    radial-gradient(12px 12px at 30% 30%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 60%),
+    linear-gradient(135deg, rgba(47, 111, 235, 0.95), rgba(255, 122, 69, 0.92));
+  box-shadow:
+    0 10px 30px rgba(47, 111, 235, 0.22),
+    0 2px 6px rgba(16, 24, 40, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brandTitle {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.brandSub {
+  color: @muted;
+  font-size: 12px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.search {
+  width: min(520px, 52vw);
+}
+
+.gh {
+  color: rgba(16, 24, 40, 0.75);
+}
+
+@media (max-width: 640px) {
+  .search {
+    display: none;
+  }
+}

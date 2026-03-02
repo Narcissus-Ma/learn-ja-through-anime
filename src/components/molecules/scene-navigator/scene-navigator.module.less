@@ -1,0 +1,36 @@
+@import '../../../assets/styles/variables.less';
+
+.root {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 14px;
+  border-radius: 14px;
+  border: 1px solid @cardBorder;
+  background: @card;
+  box-shadow:
+    0 10px 30px rgba(16, 24, 40, 0.08),
+    0 2px 6px rgba(16, 24, 40, 0.06);
+}
+
+.title {
+  max-width: 40%;
+  color: @muted;
+}
+
+.nextIcon {
+  display: inline-flex;
+  margin-left: 6px;
+}
+
+@media (max-width: 720px) {
+  .root {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .title {
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,41 @@
+@import '../../assets/styles/variables.less';
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.hero {
+  border: 1px solid @cardBorder;
+  background: @card;
+  border-radius: 18px;
+  padding: 18px 16px 16px;
+  box-shadow:
+    0 10px 30px rgba(16, 24, 40, 0.08),
+    0 2px 6px rgba(16, 24, 40, 0.06);
+}
+
+.h1 {
+  margin: 0;
+  letter-spacing: 0.2px;
+}
+
+.lead {
+  margin: 8px 0 16px;
+  color: @muted;
+}
+
+.sectionTitleRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.sectionTitle {
+  margin: 0;
+}
+
+.empty {
+  padding: 32px 0;
+}

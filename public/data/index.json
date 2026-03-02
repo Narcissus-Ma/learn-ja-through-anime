@@ -1,0 +1,39 @@
+{
+  "animes": [
+    {
+      "id": "demo",
+      "title": "示例：你的名字（Demo）",
+      "coverUrl": "https://placehold.co/800x1120/webp?text=Anime%20Cover",
+      "summary": "这是一条示例数据：把 coverUrl / imageUrl 换成你的图床链接，把 markdown 换成你的学习笔记。",
+      "tags": ["示例", "电影"]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "demo-scene-01",
+      "animeId": "demo",
+      "title": "场景 01：一句话拆解",
+      "imageUrl": "https://placehold.co/1280x720/webp?text=Scene%2001",
+      "thumbUrl": "https://placehold.co/640x360/webp?text=Scene%2001",
+      "imageAlt": "Demo scene 01",
+      "descriptionPath": "data/scenes/demo-scene-01.md",
+      "tags": ["语法", "拆解"],
+      "episode": "电影",
+      "order": 1,
+      "createdAt": "2026-03-02T00:00:00.000Z"
+    },
+    {
+      "id": "demo-scene-02",
+      "animeId": "demo",
+      "title": "场景 02：记录生词",
+      "imageUrl": "https://placehold.co/1280x720/webp?text=Scene%2002",
+      "thumbUrl": "https://placehold.co/640x360/webp?text=Scene%2002",
+      "imageAlt": "Demo scene 02",
+      "descriptionPath": "data/scenes/demo-scene-02.md",
+      "tags": ["生词", "复习"],
+      "episode": "电影",
+      "order": 2,
+      "createdAt": "2026-03-02T00:00:00.000Z"
+    }
+  ]
+}
