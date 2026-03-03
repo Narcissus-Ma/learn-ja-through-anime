@@ -19,5 +19,5 @@
 
 ## 部署
 
-- GitHub Pages：已提供 `/.github/workflows/deploy-pages.yml`（需要在仓库设置里启用 Pages，Source 选 GitHub Actions）
+- GitHub Pages（gh-pages CLI）：先 `pnpm add -D gh-pages`，再运行 `pnpm deploy`，并在仓库 Settings → Pages 里选择 `gh-pages` 分支发布
 - Cloudflare Pages：构建命令 `pnpm install && pnpm build`，输出目录 `dist`

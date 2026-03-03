@@ -132,8 +132,11 @@
 
 ### M5：部署打通（0.5 天）
 GitHub Pages：
-- 使用 GitHub Actions 构建并发布到 Pages（或 `gh-pages` 分支）。
-- 确保 `base` 与资源路径在 Pages 下可用（建议 `vite.config.ts` 设置 `base: './'` 并使用相对资源路径）。
+- 使用 `gh-pages` CLI 发布到 `gh-pages` 分支（本地执行）。
+- 依赖安装：`pnpm add -D gh-pages`
+- 发布命令：`pnpm deploy`（会先 `pnpm build` 再把 `dist` 推到 `gh-pages` 分支）
+- 仓库设置：GitHub → Settings → Pages → Source 选择 `Deploy from a branch`，Branch 选 `gh-pages` / `/(root)`
+- 确保 `base` 与资源路径在 Pages 下可用（本项目已在 `vite.config.ts` 里设置 `base: './'`）。
 
 Cloudflare Pages：
 - 构建命令：推荐先提交 `pnpm-lock.yaml` 后使用 `pnpm install --frozen-lockfile && pnpm build`；若未提交 lockfile，则用 `pnpm install && pnpm build`
