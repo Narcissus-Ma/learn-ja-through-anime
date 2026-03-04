@@ -1,0 +1,61 @@
+{
+  "common": {
+    "search": "搜索",
+    "loadFailed": "加载失败",
+    "dataLoadFailed": "数据加载失败"
+  },
+  "header": {
+    "brandTitle": "Learn JA",
+    "brandSub": "through Anime",
+    "searchPlaceholder": "全站搜索（标题 / 标签）",
+    "localeAriaLabel": "选择界面语言",
+    "themeAriaLabel": "切换主题",
+    "themeToDark": "切换到夜间模式",
+    "themeToLight": "切换到日间模式",
+    "githubAriaLabel": "打开 GitHub"
+  },
+  "locale": {
+    "zh-CN": "简体中文",
+    "zh-TW": "繁体中文",
+    "en-US": "English",
+    "ja-JP": "日本語"
+  },
+  "layout": {
+    "footerText": "静态站点 · Hash Router · 内容来自 public/data"
+  },
+  "home": {
+    "title": "通过动漫截图，做可复习的日语笔记",
+    "subtitle": "把每一个“我终于懂了”的瞬间，沉淀成可检索、可连续浏览的场景卡片。",
+    "searchAnimePlaceholder": "搜索动漫标题…",
+    "libraryTitle": "动漫库",
+    "emptyAnime": "暂无动漫数据"
+  },
+  "anime": {
+    "breadcrumbHome": "首页",
+    "notFound": "找不到该动漫",
+    "sceneCount": "{{count}} 个场景",
+    "sceneFilterPlaceholder": "过滤场景（标题 / 标签）",
+    "tagFilterPlaceholder": "按标签筛选",
+    "emptyScene": "没有匹配的场景"
+  },
+  "scene": {
+    "notFound": "找不到该场景",
+    "navUnavailable": "场景导航不可用",
+    "backToAnime": "回到动漫",
+    "source": "来源：{{episode}}",
+    "noteTitle": "笔记",
+    "emptyNote": "尚未填写描述",
+    "imageFailed": "图片加载失败"
+  },
+  "navigator": {
+    "backAnime": "返回动漫",
+    "prev": "上一",
+    "next": "下一"
+  },
+  "searchPage": {
+    "title": "搜索",
+    "inputPlaceholder": "输入关键词（标题 / 标签）",
+    "emptyQuery": "输入关键词开始搜索",
+    "emptyResult": "没有匹配结果"
+  }
+}

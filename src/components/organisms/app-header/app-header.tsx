@@ -1,11 +1,24 @@
-import React, { useMemo, useState } from 'react';
-import { Button, Input, Space, Typography } from 'antd';
-import { GithubOutlined, SearchOutlined } from '@ant-design/icons';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Button, Input, Select, Space, Tooltip, Typography } from 'antd';
+import {
+  GithubOutlined,
+  GlobalOutlined,
+  MoonOutlined,
+  SearchOutlined,
+  SunOutlined,
+} from '@ant-design/icons';
+import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+
+import { appLocales, type AppLocale, useAppLocale } from '@/features/i18n';
+import { useTheme } from '@/features/theme';
 
 import styles from './app-header.module.less';
 
 export function AppHeader() {
+  const { t, i18n } = useTranslation();
+  const { theme, toggleTheme } = useTheme();
+  const locale = useAppLocale();
   const navigate = useNavigate();
   const location = useLocation();
   const [searchParams] = useSearchParams();
@@ -16,6 +29,26 @@ export function AppHeader() {
   }, [location.pathname, searchParams]);
 
   const [q, setQ] = useState(currentQuery);
+  const localeOptions = useMemo(
+    () =>
+      appLocales.map((item) => ({
+        value: item,
+        label: t(`locale.${item}`),
+      })),
+    [t],
+  );
+
+  useEffect(() => {
+    setQ(currentQuery);
+  }, [currentQuery]);
+
+  const handleSearch = () => {
+    navigate(`/search?q=${encodeURIComponent(q.trim())}`);
+  };
+
+  const handleLanguageChange = (nextLocale: AppLocale) => {
+    void i18n.changeLanguage(nextLocale);
+  };
 
   return (
     <div className={styles.root}>
@@ -23,10 +56,10 @@ export function AppHeader() {
         <div className={styles.logo} aria-hidden />
         <div className={styles.brandText}>
           <Typography.Text className={styles.brandTitle}>
-            Learn JA
+            {t('header.brandTitle')}
           </Typography.Text>
           <Typography.Text className={styles.brandSub}>
-            through Anime
+            {t('header.brandSub')}
           </Typography.Text>
         </div>
       </div>
@@ -37,26 +70,46 @@ export function AppHeader() {
         <Input
           allowClear
           value={q}
-          placeholder="全站搜索（标题 / 标签）"
+          placeholder={t('header.searchPlaceholder')}
           prefix={<SearchOutlined />}
           onChange={(e) => setQ(e.target.value)}
-          onPressEnter={() => navigate(`/search?q=${encodeURIComponent(q.trim())}`)}
+          onPressEnter={handleSearch}
         />
         <Button
           type="primary"
-          onClick={() => navigate(`/search?q=${encodeURIComponent(q.trim())}`)}
+          onClick={handleSearch}
         >
-          搜索
+          {t('common.search')}
         </Button>
       </Space.Compact>
 
-      <Button
-        className={styles.gh}
-        type="text"
-        icon={<GithubOutlined />}
-        href="https://github.com/"
-        target="_blank"
-      />
+      <div className={styles.actions}>
+        <Select
+          className={styles.locale}
+          value={locale}
+          options={localeOptions}
+          suffixIcon={<GlobalOutlined />}
+          aria-label={t('header.localeAriaLabel')}
+          onChange={handleLanguageChange}
+        />
+        <Tooltip title={theme === 'dark' ? t('header.themeToLight') : t('header.themeToDark')}>
+          <Button
+            className={styles.theme}
+            type="text"
+            aria-label={t('header.themeAriaLabel')}
+            icon={theme === 'dark' ? <SunOutlined /> : <MoonOutlined />}
+            onClick={toggleTheme}
+          />
+        </Tooltip>
+        <Button
+          className={styles.gh}
+          type="text"
+          icon={<GithubOutlined />}
+          aria-label={t('header.githubAriaLabel')}
+          href="https://github.com/"
+          target="_blank"
+        />
+      </div>
     </div>
   );
 }

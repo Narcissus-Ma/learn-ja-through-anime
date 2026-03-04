@@ -1,6 +1,7 @@
 import React from 'react';
 import { Button, Space, Typography } from 'antd';
 import { LeftOutlined, RightOutlined } from '@ant-design/icons';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
 import type { SceneNav } from '@/features/library/types';
@@ -14,24 +15,25 @@ type Props = {
 };
 
 export function SceneNavigator({ animeId, currentTitle, nav }: Props) {
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   return (
     <div className={styles.root}>
       <Space wrap>
-        <Button onClick={() => navigate(`/anime/${animeId}`)}>← 返回动漫</Button>
+        <Button onClick={() => navigate(`/anime/${animeId}`)}>← {t('navigator.backAnime')}</Button>
         <Button
           disabled={!nav.prevSceneId}
           icon={<LeftOutlined />}
           onClick={() => nav.prevSceneId && navigate(`/scene/${nav.prevSceneId}`)}
         >
-          上一
+          {t('navigator.prev')}
         </Button>
         <Button
           disabled={!nav.nextSceneId}
           onClick={() => nav.nextSceneId && navigate(`/scene/${nav.nextSceneId}`)}
         >
-          下一
+          {t('navigator.next')}
           <span className={styles.nextIcon} aria-hidden>
             <RightOutlined />
           </span>

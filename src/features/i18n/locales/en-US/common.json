@@ -1,0 +1,61 @@
+{
+  "common": {
+    "search": "Search",
+    "loadFailed": "Failed to load",
+    "dataLoadFailed": "Failed to load data"
+  },
+  "header": {
+    "brandTitle": "Learn JA",
+    "brandSub": "through Anime",
+    "searchPlaceholder": "Search all content (title / tags)",
+    "localeAriaLabel": "Choose interface language",
+    "themeAriaLabel": "Toggle theme",
+    "themeToDark": "Switch to dark mode",
+    "themeToLight": "Switch to light mode",
+    "githubAriaLabel": "Open GitHub"
+  },
+  "locale": {
+    "zh-CN": "简体中文",
+    "zh-TW": "繁體中文",
+    "en-US": "English",
+    "ja-JP": "日本語"
+  },
+  "layout": {
+    "footerText": "Static site · Hash Router · Content from public/data"
+  },
+  "home": {
+    "title": "Turn anime screenshots into reviewable Japanese notes",
+    "subtitle": "Capture every \"Now I get it\" moment as searchable, sequential scene cards.",
+    "searchAnimePlaceholder": "Search anime titles...",
+    "libraryTitle": "Anime Library",
+    "emptyAnime": "No anime data yet"
+  },
+  "anime": {
+    "breadcrumbHome": "Home",
+    "notFound": "Anime not found",
+    "sceneCount": "{{count}} scenes",
+    "sceneFilterPlaceholder": "Filter scenes (title / tags)",
+    "tagFilterPlaceholder": "Filter by tag",
+    "emptyScene": "No matching scenes"
+  },
+  "scene": {
+    "notFound": "Scene not found",
+    "navUnavailable": "Scene navigation unavailable",
+    "backToAnime": "Back to anime",
+    "source": "Source: {{episode}}",
+    "noteTitle": "Notes",
+    "emptyNote": "Description not provided yet",
+    "imageFailed": "Image failed to load"
+  },
+  "navigator": {
+    "backAnime": "Back to anime",
+    "prev": "Previous",
+    "next": "Next"
+  },
+  "searchPage": {
+    "title": "Search",
+    "inputPlaceholder": "Enter keywords (title / tags)",
+    "emptyQuery": "Enter keywords to start searching",
+    "emptyResult": "No matching results"
+  }
+}

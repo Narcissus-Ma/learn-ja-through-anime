@@ -52,15 +52,33 @@
 }
 
 .search {
-  width: min(520px, 52vw);
+  width: min(500px, 46vw);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.locale {
+  width: 138px;
+}
+
+.theme {
+  color: @muted;
 }
 
 .gh {
-  color: rgba(16, 24, 40, 0.75);
+  color: @muted;
 }
 
 @media (max-width: 640px) {
   .search {
     display: none;
+  }
+
+  .locale {
+    width: 118px;
   }
 }

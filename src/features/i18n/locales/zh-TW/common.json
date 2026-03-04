@@ -1,0 +1,61 @@
+{
+  "common": {
+    "search": "搜尋",
+    "loadFailed": "載入失敗",
+    "dataLoadFailed": "資料載入失敗"
+  },
+  "header": {
+    "brandTitle": "Learn JA",
+    "brandSub": "through Anime",
+    "searchPlaceholder": "全站搜尋（標題 / 標籤）",
+    "localeAriaLabel": "選擇介面語言",
+    "themeAriaLabel": "切換主題",
+    "themeToDark": "切換到夜間模式",
+    "themeToLight": "切換到日間模式",
+    "githubAriaLabel": "開啟 GitHub"
+  },
+  "locale": {
+    "zh-CN": "简体中文",
+    "zh-TW": "繁體中文",
+    "en-US": "English",
+    "ja-JP": "日本語"
+  },
+  "layout": {
+    "footerText": "靜態站點 · Hash Router · 內容來自 public/data"
+  },
+  "home": {
+    "title": "透過動漫截圖，做可複習的日語筆記",
+    "subtitle": "把每一個「我終於懂了」的瞬間，沉澱成可檢索、可連續瀏覽的場景卡片。",
+    "searchAnimePlaceholder": "搜尋動漫標題…",
+    "libraryTitle": "動漫庫",
+    "emptyAnime": "暫無動漫資料"
+  },
+  "anime": {
+    "breadcrumbHome": "首頁",
+    "notFound": "找不到該動漫",
+    "sceneCount": "{{count}} 個場景",
+    "sceneFilterPlaceholder": "篩選場景（標題 / 標籤）",
+    "tagFilterPlaceholder": "按標籤篩選",
+    "emptyScene": "沒有匹配的場景"
+  },
+  "scene": {
+    "notFound": "找不到該場景",
+    "navUnavailable": "場景導覽不可用",
+    "backToAnime": "回到動漫",
+    "source": "來源：{{episode}}",
+    "noteTitle": "筆記",
+    "emptyNote": "尚未填寫描述",
+    "imageFailed": "圖片載入失敗"
+  },
+  "navigator": {
+    "backAnime": "返回動漫",
+    "prev": "上一",
+    "next": "下一"
+  },
+  "searchPage": {
+    "title": "搜尋",
+    "inputPlaceholder": "輸入關鍵字（標題 / 標籤）",
+    "emptyQuery": "輸入關鍵字開始搜尋",
+    "emptyResult": "沒有匹配結果"
+  }
+}

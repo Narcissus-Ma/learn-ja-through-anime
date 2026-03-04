@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 
+import { useAppLocale } from '@/features/i18n';
 import { contentService } from '@/features/library/services/content.service';
 import type { Anime, Scene } from '@/features/library/types';
 
@@ -11,6 +12,7 @@ type State = {
 };
 
 export function useAnimeList(query: string) {
+  const locale = useAppLocale();
   const [state, setState] = useState<State>({
     animes: [],
     scenes: [],
@@ -22,7 +24,7 @@ export function useAnimeList(query: string) {
     let cancelled = false;
     setState((s) => ({ ...s, loading: true, error: null }));
 
-    Promise.all([contentService.getAnimes(), contentService.getScenes()])
+    Promise.all([contentService.getAnimes(locale), contentService.getScenes(locale)])
       .then(([animes, scenes]) => {
         if (cancelled) return;
         setState({ animes, scenes, loading: false, error: null });
@@ -39,7 +41,7 @@ export function useAnimeList(query: string) {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [locale]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

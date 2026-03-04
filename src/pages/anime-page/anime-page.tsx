@@ -1,9 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Alert, Breadcrumb, Col, Empty, Input, Row, Select, Skeleton, Tag, Typography } from 'antd';
+import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 
 import { SceneCard } from '@/components/molecules/scene-card';
 import { RemoteImage } from '@/components/atoms/remote-image';
+import { useAppLocale } from '@/features/i18n';
 import { contentService } from '@/features/library';
 import type { Anime, Scene } from '@/features/library/types';
 import { resolveImageUrl } from '@/utils/resolve-image-url';
@@ -16,6 +18,8 @@ type Loaded = {
 };
 
 export function AnimePage() {
+  const { t } = useTranslation();
+  const locale = useAppLocale();
   const { animeId } = useParams();
   const navigate = useNavigate();
 
@@ -32,7 +36,10 @@ export function AnimePage() {
     setLoading(true);
     setError(null);
 
-    Promise.all([contentService.getAnimeById(animeId), contentService.getScenesByAnime(animeId)])
+    Promise.all([
+      contentService.getAnimeById(animeId, locale),
+      contentService.getScenesByAnime(animeId, locale),
+    ])
       .then(([anime, scenes]) => {
         if (cancelled) return;
         setLoaded({ anime, scenes });
@@ -47,13 +54,13 @@ export function AnimePage() {
     return () => {
       cancelled = true;
     };
-  }, [animeId]);
+  }, [animeId, locale]);
 
   const tags = useMemo(() => {
     const set = new Set<string>();
     for (const s of loaded.scenes) for (const t of s.tags ?? []) set.add(t);
-    return Array.from(set).sort((a, b) => a.localeCompare(b));
-  }, [loaded.scenes]);
+    return Array.from(set).sort((a, b) => a.localeCompare(b, locale));
+  }, [loaded.scenes, locale]);
 
   const filtered = useMemo(() => {
     const qq = q.trim().toLowerCase();
@@ -74,13 +81,13 @@ export function AnimePage() {
   }
 
   if (error) {
-    return <Alert type="error" showIcon message="加载失败" description={error} />;
+    return <Alert type="error" showIcon message={t('common.loadFailed')} description={error} />;
   }
 
   if (!loaded.anime) {
     return (
       <Empty
-        description="找不到该动漫"
+        description={t('anime.notFound')}
         className={styles.empty}
       />
     );
@@ -90,7 +97,7 @@ export function AnimePage() {
     <div className={styles.root}>
       <Breadcrumb
         items={[
-          { title: <a onClick={() => navigate('/')}>首页</a> },
+          { title: <a onClick={() => navigate('/')}>{t('anime.breadcrumbHome')}</a> },
           { title: loaded.anime.title },
         ]}
       />
@@ -114,7 +121,7 @@ export function AnimePage() {
           ) : null}
           <div className={styles.metaRow}>
             <Typography.Text className={styles.muted}>
-              {loaded.scenes.length} 个场景
+              {t('anime.sceneCount', { count: loaded.scenes.length })}
             </Typography.Text>
           </div>
           {loaded.anime.tags?.length ? (
@@ -133,20 +140,20 @@ export function AnimePage() {
         <Input
           allowClear
           value={q}
-          placeholder="过滤场景（标题 / 标签）"
+          placeholder={t('anime.sceneFilterPlaceholder')}
           onChange={(e) => setQ(e.target.value)}
         />
         <Select
           allowClear
           value={tag}
-          placeholder="按标签筛选"
+          placeholder={t('anime.tagFilterPlaceholder')}
           onChange={(v) => setTag(v ?? null)}
           options={tags.map((t) => ({ value: t, label: t }))}
         />
       </div>
 
       {!filtered.length ? (
-        <Empty description="没有匹配的场景" className={styles.empty} />
+        <Empty description={t('anime.emptyScene')} className={styles.empty} />
       ) : (
         <Row gutter={[14, 14]}>
           {filtered.map((s) => (

@@ -18,9 +18,7 @@
   background: @card;
   border-radius: 18px;
   padding: 14px;
-  box-shadow:
-    0 10px 30px rgba(16, 24, 40, 0.08),
-    0 2px 6px rgba(16, 24, 40, 0.06);
+  box-shadow: @elevShadow;
 }
 
 .image {
@@ -50,8 +48,8 @@
 .tag {
   margin-inline-end: 0;
   border-radius: 999px;
-  background: rgba(255, 122, 69, 0.08);
-  border-color: rgba(255, 122, 69, 0.2);
+  background: @tagWarningBg;
+  border-color: @tagWarningBorder;
 }
 
 .note {
@@ -59,9 +57,7 @@
   background: @card;
   border-radius: 18px;
   padding: 16px;
-  box-shadow:
-    0 10px 30px rgba(16, 24, 40, 0.08),
-    0 2px 6px rgba(16, 24, 40, 0.06);
+  box-shadow: @elevShadow;
 }
 
 .noteTitle {
@@ -78,8 +74,8 @@
 }
 
 .markdown :global(pre) {
-  background: rgba(16, 24, 40, 0.06);
-  border: 1px solid rgba(16, 24, 40, 0.08);
+  background: @codeBg;
+  border: 1px solid @codeBorder;
   padding: 12px;
   border-radius: 12px;
   overflow: auto;
@@ -93,8 +89,8 @@
 .markdown :global(blockquote) {
   margin: 0 0 12px;
   padding: 8px 12px;
-  border-left: 4px solid rgba(47, 111, 235, 0.28);
-  background: rgba(47, 111, 235, 0.06);
+  border-left: 4px solid @quoteBorder;
+  background: @quoteBg;
   border-radius: 10px;
 }
 

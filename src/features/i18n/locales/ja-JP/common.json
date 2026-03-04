@@ -1,0 +1,61 @@
+{
+  "common": {
+    "search": "検索",
+    "loadFailed": "読み込みに失敗しました",
+    "dataLoadFailed": "データの読み込みに失敗しました"
+  },
+  "header": {
+    "brandTitle": "Learn JA",
+    "brandSub": "through Anime",
+    "searchPlaceholder": "全体検索（タイトル / タグ）",
+    "localeAriaLabel": "表示言語を選択",
+    "themeAriaLabel": "テーマを切り替え",
+    "themeToDark": "ダークモードに切り替え",
+    "themeToLight": "ライトモードに切り替え",
+    "githubAriaLabel": "GitHub を開く"
+  },
+  "locale": {
+    "zh-CN": "简体中文",
+    "zh-TW": "繁體中文",
+    "en-US": "English",
+    "ja-JP": "日本語"
+  },
+  "layout": {
+    "footerText": "静的サイト · Hash Router · コンテンツは public/data 由来"
+  },
+  "home": {
+    "title": "アニメのスクリーンショットを復習できる日本語ノートに",
+    "subtitle": "「分かった！」の瞬間を、検索可能で連続閲覧できるシーンカードとして蓄積します。",
+    "searchAnimePlaceholder": "アニメタイトルを検索...",
+    "libraryTitle": "アニメライブラリ",
+    "emptyAnime": "アニメデータがありません"
+  },
+  "anime": {
+    "breadcrumbHome": "ホーム",
+    "notFound": "該当するアニメが見つかりません",
+    "sceneCount": "{{count}} シーン",
+    "sceneFilterPlaceholder": "シーンを絞り込み（タイトル / タグ）",
+    "tagFilterPlaceholder": "タグで絞り込み",
+    "emptyScene": "一致するシーンがありません"
+  },
+  "scene": {
+    "notFound": "該当するシーンが見つかりません",
+    "navUnavailable": "シーンナビゲーションを利用できません",
+    "backToAnime": "アニメに戻る",
+    "source": "出典：{{episode}}",
+    "noteTitle": "ノート",
+    "emptyNote": "説明はまだありません",
+    "imageFailed": "画像の読み込みに失敗しました"
+  },
+  "navigator": {
+    "backAnime": "アニメへ戻る",
+    "prev": "前へ",
+    "next": "次へ"
+  },
+  "searchPage": {
+    "title": "検索",
+    "inputPlaceholder": "キーワードを入力（タイトル / タグ）",
+    "emptyQuery": "キーワードを入力して検索してください",
+    "emptyResult": "一致する結果がありません"
+  }
+}

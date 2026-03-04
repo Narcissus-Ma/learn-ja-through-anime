@@ -2,36 +2,101 @@
   "animes": [
     {
       "id": "demo",
-      "title": "示例：你的名字（Demo）",
+      "title": {
+        "zh-CN": "示例：你的名字（Demo）",
+        "zh-TW": "示例：你的名字（Demo）",
+        "en-US": "Demo: Your Name",
+        "ja-JP": "サンプル：君の名は。"
+      },
       "coverUrl": "https://placehold.co/800x1120/webp?text=Anime%20Cover",
-      "summary": "这是一条示例数据：把 coverUrl / imageUrl 换成你的图床链接，把 markdown 换成你的学习笔记。",
-      "tags": ["示例", "电影"]
+      "summary": {
+        "zh-CN": "这是一条示例数据：把 coverUrl / imageUrl 换成你的图床链接，把 markdown 换成你的学习笔记。",
+        "zh-TW": "這是一筆示例資料：把 coverUrl / imageUrl 換成你的圖床連結，把 markdown 換成你的學習筆記。",
+        "en-US": "This is demo data. Replace coverUrl / imageUrl with your CDN links, and replace markdown with your own study notes.",
+        "ja-JP": "これはサンプルデータです。coverUrl / imageUrl を自分の CDN リンクに置き換え、markdown も自分の学習ノートに差し替えてください。"
+      },
+      "tags": {
+        "zh-CN": ["示例", "电影"],
+        "zh-TW": ["示例", "電影"],
+        "en-US": ["demo", "movie"],
+        "ja-JP": ["サンプル", "映画"]
+      }
     }
   ],
   "scenes": [
     {
       "id": "demo-scene-01",
       "animeId": "demo",
-      "title": "场景 01：一句话拆解",
+      "title": {
+        "zh-CN": "场景 01：一句话拆解",
+        "zh-TW": "場景 01：一句話拆解",
+        "en-US": "Scene 01: One-Line Breakdown",
+        "ja-JP": "シーン 01：一文の分解"
+      },
       "imageUrl": "https://placehold.co/1280x720/webp?text=Scene%2001",
       "thumbUrl": "https://placehold.co/640x360/webp?text=Scene%2001",
-      "imageAlt": "Demo scene 01",
-      "descriptionPath": "data/scenes/demo-scene-01.md",
-      "tags": ["语法", "拆解"],
-      "episode": "电影",
+      "imageAlt": {
+        "zh-CN": "示例场景 01",
+        "zh-TW": "示例場景 01",
+        "en-US": "Demo scene 01",
+        "ja-JP": "サンプルシーン 01"
+      },
+      "descriptionPathByLocale": {
+        "zh-CN": "data/scenes/demo-scene-01.zh-CN.md",
+        "zh-TW": "data/scenes/demo-scene-01.zh-TW.md",
+        "en-US": "data/scenes/demo-scene-01.en-US.md",
+        "ja-JP": "data/scenes/demo-scene-01.ja-JP.md"
+      },
+      "tags": {
+        "zh-CN": ["语法", "拆解"],
+        "zh-TW": ["語法", "拆解"],
+        "en-US": ["grammar", "breakdown"],
+        "ja-JP": ["文法", "分解"]
+      },
+      "episode": {
+        "zh-CN": "电影",
+        "zh-TW": "電影",
+        "en-US": "Movie",
+        "ja-JP": "映画"
+      },
       "order": 1,
       "createdAt": "2026-03-02T00:00:00.000Z"
     },
     {
       "id": "demo-scene-02",
       "animeId": "demo",
-      "title": "场景 02：记录生词",
+      "title": {
+        "zh-CN": "场景 02：记录生词",
+        "zh-TW": "場景 02：記錄生詞",
+        "en-US": "Scene 02: Vocabulary Capture",
+        "ja-JP": "シーン 02：語彙メモ"
+      },
       "imageUrl": "https://placehold.co/1280x720/webp?text=Scene%2002",
       "thumbUrl": "https://placehold.co/640x360/webp?text=Scene%2002",
-      "imageAlt": "Demo scene 02",
-      "descriptionPath": "data/scenes/demo-scene-02.md",
-      "tags": ["生词", "复习"],
-      "episode": "电影",
+      "imageAlt": {
+        "zh-CN": "示例场景 02",
+        "zh-TW": "示例場景 02",
+        "en-US": "Demo scene 02",
+        "ja-JP": "サンプルシーン 02"
+      },
+      "descriptionPathByLocale": {
+        "zh-CN": "data/scenes/demo-scene-02.zh-CN.md",
+        "zh-TW": "data/scenes/demo-scene-02.zh-TW.md",
+        "en-US": "data/scenes/demo-scene-02.en-US.md",
+        "ja-JP": "data/scenes/demo-scene-02.ja-JP.md"
+      },
+      "tags": {
+        "zh-CN": ["生词", "复习"],
+        "zh-TW": ["生詞", "複習"],
+        "en-US": ["vocabulary", "review"],
+        "ja-JP": ["単語", "復習"]
+      },
+      "episode": {
+        "zh-CN": "电影",
+        "zh-TW": "電影",
+        "en-US": "Movie",
+        "ja-JP": "映画"
+      },
       "order": 2,
       "createdAt": "2026-03-02T00:00:00.000Z"
     }

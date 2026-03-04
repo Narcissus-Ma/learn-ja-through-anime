@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 
+import { useAppLocale } from '@/features/i18n';
 import { contentService } from '@/features/library/services/content.service';
 import type { Scene, SceneNav } from '@/features/library/types';
 
@@ -12,6 +13,7 @@ type State = {
 };
 
 export function useScene(sceneId: string) {
+  const locale = useAppLocale();
   const [state, setState] = useState<State>({
     scene: null,
     markdown: null,
@@ -25,11 +27,11 @@ export function useScene(sceneId: string) {
     setState({ scene: null, markdown: null, nav: null, loading: true, error: null });
 
     (async () => {
-      const scene = await contentService.getSceneById(sceneId);
+      const scene = await contentService.getSceneById(sceneId, locale);
       if (!scene) return { scene: null, markdown: null, nav: null };
       const [markdown, nav] = await Promise.all([
         contentService.getSceneMarkdown(scene),
-        contentService.getSceneNav(sceneId),
+        contentService.getSceneNav(sceneId, locale),
       ]);
       return { scene, markdown, nav };
     })()
@@ -55,7 +57,7 @@ export function useScene(sceneId: string) {
     return () => {
       cancelled = true;
     };
-  }, [sceneId]);
+  }, [sceneId, locale]);
 
   return state;
 }

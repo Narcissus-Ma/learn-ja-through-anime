@@ -4,6 +4,7 @@ import ReactDOM from 'react-dom/client';
 
 import { App } from '@/App';
 import '@/assets/styles/global.less';
+import '@/features/i18n';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

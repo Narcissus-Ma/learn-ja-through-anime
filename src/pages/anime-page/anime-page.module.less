@@ -14,16 +14,14 @@
   display: grid;
   grid-template-columns: 220px 1fr;
   gap: 16px;
-  box-shadow:
-    0 10px 30px rgba(16, 24, 40, 0.08),
-    0 2px 6px rgba(16, 24, 40, 0.06);
+  box-shadow: @elevShadow;
 }
 
 .coverWrap {
   border-radius: 14px;
   overflow: hidden;
-  background: rgba(16, 24, 40, 0.04);
-  border: 1px solid rgba(16, 24, 40, 0.08);
+  background: @surface;
+  border: 1px solid @lineSoft;
   aspect-ratio: 2 / 3;
 }
 
@@ -65,8 +63,8 @@
 .animeTag {
   margin-inline-end: 0;
   border-radius: 999px;
-  background: rgba(47, 111, 235, 0.08);
-  border-color: rgba(47, 111, 235, 0.18);
+  background: @tagPrimaryBg;
+  border-color: @tagPrimaryBorder;
 }
 
 .filters {
