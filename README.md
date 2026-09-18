@@ -1,6 +1,8 @@
 # Learn JA through Anime
 
-一个纯静态站点：用「动漫 → 场景」组织截图与学习笔记，支持在 GitHub Pages / Cloudflare Pages 部署。
+当前代码是纯静态站点：用「动漫 → 场景」组织截图与学习笔记，支持在 GitHub Pages / Cloudflare Pages 部署。
+
+正在规划局域网个人版：保留现有阅读界面，增加单账号登录、内容管理、FastAPI 后端与 Docker 部署。新版需求见 [PRD](docs/PRD.md)，执行步骤见 [实施计划](docs/IMPLEMENTATION_PLAN.md)。以下运行与内容维护说明仍适用于当前静态实现；后端尚未实现。
 
 ## 开始
 
