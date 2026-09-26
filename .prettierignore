@@ -1,0 +1,26 @@
+node_modules/
+dist/
+output/
+.codex/
+pnpm-lock.yaml
+e2e/snapshots/
+# 历史文档和用户维护清单保持原样，不纳入本次格式迁移。
+docs/archive/
+docs/TODOS.MD
+# 学习内容不是源码，保持正文和迁移输入的字节内容不变。
+public/data/
+content-legacy/
+e2e/fixtures/legacy-content/
+# 未参与当前开发的既有设计资料不做批量格式改写。
+docs/PRD.md
+docs/UI.md
+docs/需求描述.md
+docs/i18n-theme-update-plan.md
+
+# Python 代码使用 Ruff，排除第三方环境与锁文件。
+backend/.venv/
+backend/.pytest_cache/
+backend/.ruff_cache/
+backend/uv.lock
+backend/.local-data/
+backend/.local-backups/

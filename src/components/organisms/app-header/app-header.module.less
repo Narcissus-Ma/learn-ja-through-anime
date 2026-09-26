@@ -82,3 +82,31 @@
     width: 118px;
   }
 }
+@media (max-width: 900px) {
+  .root {
+    height: auto;
+    min-height: 64px;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .actions {
+    flex-wrap: wrap;
+  }
+  .search {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .locale {
+    width: 108px;
+  }
+  .gh {
+    display: none;
+  }
+}

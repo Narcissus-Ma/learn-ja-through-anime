@@ -1,0 +1,41 @@
+# web 构建上下文采用允许清单，迁移源、数据库和备份不会发送给构建器。
+**
+!package.json
+!pnpm-lock.yaml
+!index.html
+!vite.config.ts
+!tsconfig.json
+!postcss.config.js
+!src/
+!src/**
+!public/
+!public/**
+public/data
+public/data/**
+!scripts/
+!scripts/verify-private-build.mjs
+# 部署文件逐项加入允许清单。
+!ops/
+!ops/web.Dockerfile
+!ops/nginx.conf
+# 即使误放在源码目录中，私有文件也不能发送给构建器。
+**/.env
+**/.env.*
+**/*.db
+**/*.db-*
+**/*.sqlite
+**/*.sqlite-*
+**/*.sqlite3
+**/*.sqlite3-*
+**/content-legacy
+**/.local-data
+**/.local-backups
+**/data
+**/backups
+**/*.md
+**/*.pem
+**/*.key
+**/*.crt
+**/*.tar
+**/*.tar.gz
+**/*.zip

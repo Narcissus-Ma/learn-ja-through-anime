@@ -1,0 +1,13 @@
+# 仅发送运行时代码、迁移和锁文件，不发送测试、secret、数据与虚拟环境。
+**
+!pyproject.toml
+!uv.lock
+!alembic.ini
+!app/
+!app/**/*.py
+!migrations/
+!migrations/**/*.py
+!migrations/script.py.mako
+**/__pycache__
+**/.env
+**/.env.*

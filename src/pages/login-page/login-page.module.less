@@ -1,0 +1,29 @@
+.root {
+  display: flex;
+  min-height: 100dvh;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.card {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px;
+  border: 1px solid var(--border-color, #8884);
+  border-radius: 16px;
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+@media (max-width: 480px) {
+  .root {
+    padding: 16px;
+  }
+  .card {
+    padding: 20px;
+  }
+}

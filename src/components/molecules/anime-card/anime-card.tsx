@@ -36,9 +36,7 @@ export function AnimeCard({ anime, sceneCount }: Props) {
           {anime.title}
         </Typography.Text>
         {typeof sceneCount === 'number' ? (
-          <Typography.Text className={styles.count}>
-            {sceneCount}
-          </Typography.Text>
+          <Typography.Text className={styles.count}>{sceneCount}</Typography.Text>
         ) : null}
       </div>
       {anime.tags?.length ? (

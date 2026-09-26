@@ -21,9 +21,7 @@ export function AppLayout() {
         </div>
       </Layout.Content>
       <Layout.Footer className={styles.footer}>
-        <span className={styles.footerText}>
-          {t('layout.footerText')}
-        </span>
+        <span className={styles.footerText}>{t('layout.footerText')}</span>
       </Layout.Footer>
     </Layout>
   );

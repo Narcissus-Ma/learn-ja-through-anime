@@ -15,12 +15,30 @@ const resources = {
   'ja-JP': { common: jaJPCommon },
 };
 
+try {
+  const legacy = localStorage.getItem('i18nextLng');
+  if (!localStorage.getItem(localeStorageKey) && legacy)
+    localStorage.setItem(localeStorageKey, normalizeLocale(legacy));
+  localStorage.removeItem('i18nextLng');
+} catch {
+  /* 浏览器禁用存储时仍使用当前语言 */
+}
+
 const detector = new LanguageDetector();
 
-detector.init({
+const detection = {
   lookupLocalStorage: localeStorageKey,
   order: ['localStorage', 'navigator', 'htmlTag'],
   caches: ['localStorage'],
+};
+detector.init(undefined, detection);
+
+i18n.on('languageChanged', (language) => {
+  try {
+    localStorage.setItem(localeStorageKey, normalizeLocale(language));
+  } catch {
+    /* 语言仍可在内存切换 */
+  }
 });
 
 const detectedLanguage = detector.detect();
@@ -32,6 +50,7 @@ if (!i18n.isInitialized) {
     .use(initReactI18next)
     .init({
       resources,
+      detection,
       ns: ['common'],
       defaultNS: 'common',
       supportedLngs: appLocales,

@@ -1,21 +1,27 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { Alert, Breadcrumb, Col, Empty, Input, Row, Select, Skeleton, Tag, Typography } from 'antd';
+import React, { useMemo, useState } from 'react';
+import {
+  Button,
+  Alert,
+  Breadcrumb,
+  Col,
+  Empty,
+  Input,
+  Row,
+  Select,
+  Skeleton,
+  Tag,
+  Typography,
+} from 'antd';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 
 import { SceneCard } from '@/components/molecules/scene-card';
 import { RemoteImage } from '@/components/atoms/remote-image';
 import { useAppLocale } from '@/features/i18n';
-import { contentService } from '@/features/library';
-import type { Anime, Scene } from '@/features/library/types';
+import { useAnime } from '@/features/library/hooks/use-anime';
 import { resolveImageUrl } from '@/utils/resolve-image-url';
 
 import styles from './anime-page.module.less';
-
-type Loaded = {
-  anime: Anime | null;
-  scenes: Scene[];
-};
 
 export function AnimePage() {
   const { t } = useTranslation();
@@ -23,38 +29,10 @@ export function AnimePage() {
   const { animeId } = useParams();
   const navigate = useNavigate();
 
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [loaded, setLoaded] = useState<Loaded>({ anime: null, scenes: [] });
+  const { loading, error, refetch, data: loaded } = useAnime(animeId ?? '');
 
   const [q, setQ] = useState('');
   const [tag, setTag] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!animeId) return;
-    let cancelled = false;
-    setLoading(true);
-    setError(null);
-
-    Promise.all([
-      contentService.getAnimeById(animeId, locale),
-      contentService.getScenesByAnime(animeId, locale),
-    ])
-      .then(([anime, scenes]) => {
-        if (cancelled) return;
-        setLoaded({ anime, scenes });
-        setLoading(false);
-      })
-      .catch((e) => {
-        if (cancelled) return;
-        setError(e instanceof Error ? e.message : String(e));
-        setLoading(false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [animeId, locale]);
 
   const tags = useMemo(() => {
     const set = new Set<string>();
@@ -81,16 +59,19 @@ export function AnimePage() {
   }
 
   if (error) {
-    return <Alert type="error" showIcon message={t('common.loadFailed')} description={error} />;
+    return (
+      <Alert
+        type="error"
+        showIcon
+        message={t('common.loadFailed')}
+        description={error}
+        action={<Button onClick={refetch}>{t('auth.retry')}</Button>}
+      />
+    );
   }
 
   if (!loaded.anime) {
-    return (
-      <Empty
-        description={t('anime.notFound')}
-        className={styles.empty}
-      />
-    );
+    return <Empty description={t('anime.notFound')} className={styles.empty} />;
   }
 
   return (

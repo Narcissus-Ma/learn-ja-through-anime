@@ -1,7 +1,6 @@
 import React, { useMemo } from 'react';
-import { Alert, Empty, Image, Skeleton, Tag, Typography } from 'antd';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
+import { Button, Alert, Empty, Image, Skeleton, Tag, Typography } from 'antd';
+import { MarkdownContent } from '@/components/molecules/markdown-content/markdown-content';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -15,7 +14,7 @@ export function ScenePage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { sceneId = '' } = useParams();
-  const { scene, markdown, nav, loading, error } = useScene(sceneId);
+  const { scene, markdown, nav, loading, error, refetch } = useScene(sceneId);
 
   const imageSrc = useMemo(() => resolveImageUrl(scene?.imageUrl ?? ''), [scene?.imageUrl]);
   const imageFallback = useMemo(
@@ -40,17 +39,22 @@ export function ScenePage() {
   );
 
   if (loading) return <Skeleton active />;
-  if (error) return <Alert type="error" showIcon message={t('common.loadFailed')} description={error} />;
+  if (error)
+    return (
+      <Alert
+        type="error"
+        showIcon
+        message={t('common.loadFailed')}
+        description={error}
+        action={<Button onClick={refetch}>{t('auth.retry')}</Button>}
+      />
+    );
   if (!scene) return <Empty description={t('scene.notFound')} />;
   if (!nav) return <Empty description={t('scene.navUnavailable')} />;
 
   return (
     <div className={styles.root}>
-      <SceneNavigator
-        animeId={scene.animeId}
-        currentTitle={scene.title ?? scene.id}
-        nav={nav}
-      />
+      <SceneNavigator animeId={scene.animeId} currentTitle={scene.title ?? scene.id} nav={nav} />
 
       <div className={styles.main}>
         <div className={styles.media}>
@@ -87,7 +91,7 @@ export function ScenePage() {
           </Typography.Title>
           {markdown ? (
             <div className={styles.markdown}>
-              <ReactMarkdown remarkPlugins={[remarkGfm]}>{markdown}</ReactMarkdown>
+              <MarkdownContent>{markdown}</MarkdownContent>
             </div>
           ) : (
             <Empty description={t('scene.emptyNote')} />

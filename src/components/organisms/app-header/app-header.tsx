@@ -11,12 +11,15 @@ import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 
 import { appLocales, type AppLocale, useAppLocale } from '@/features/i18n';
+import { useAuth } from '@/features/auth/auth-context';
 import { useTheme } from '@/features/theme';
 
 import styles from './app-header.module.less';
 
 export function AppHeader() {
   const { t, i18n } = useTranslation();
+  const { logout } = useAuth();
+  const [logoutError, setLogoutError] = useState(false);
   const { theme, toggleTheme } = useTheme();
   const locale = useAppLocale();
   const navigate = useNavigate();
@@ -55,12 +58,8 @@ export function AppHeader() {
       <div className={styles.brand} onClick={() => navigate('/')}>
         <div className={styles.logo} aria-hidden />
         <div className={styles.brandText}>
-          <Typography.Text className={styles.brandTitle}>
-            {t('header.brandTitle')}
-          </Typography.Text>
-          <Typography.Text className={styles.brandSub}>
-            {t('header.brandSub')}
-          </Typography.Text>
+          <Typography.Text className={styles.brandTitle}>{t('header.brandTitle')}</Typography.Text>
+          <Typography.Text className={styles.brandSub}>{t('header.brandSub')}</Typography.Text>
         </div>
       </div>
 
@@ -75,15 +74,21 @@ export function AppHeader() {
           onChange={(e) => setQ(e.target.value)}
           onPressEnter={handleSearch}
         />
-        <Button
-          type="primary"
-          onClick={handleSearch}
-        >
+        <Button type="primary" onClick={handleSearch}>
           {t('common.search')}
         </Button>
       </Space.Compact>
 
       <div className={styles.actions}>
+        <Button onClick={() => navigate('/admin')}>{t('auth.admin')}</Button>
+        <Button
+          onClick={() => {
+            void logout().catch(() => setLogoutError(true));
+          }}
+        >
+          {t('auth.logout')}
+        </Button>
+        {logoutError && <span role="alert">{t('auth.requestFailed')}</span>}
         <Select
           className={styles.locale}
           value={locale}

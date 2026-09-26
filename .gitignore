@@ -4,7 +4,8 @@
 node_modules
 dist
 .env
-.env.*.local
+.env.*
+!.env.example
 
 npm-debug.log*
 pnpm-debug.log*
@@ -12,3 +13,37 @@ yarn-debug.log*
 yarn-error.log*
 
 *.tsbuildinfo
+
+# 本地测试报告与临时构建，已审核的截图另存 e2e/snapshots。
+output/
+coverage/
+
+# Python 虚拟环境、工具缓存与本地持久化数据。
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+.local-data/
+.local-backups/
+
+# 个人迁移源、误放回公开目录的学习内容与运行数据不进入版本库。
+/content-legacy/
+/public/data/
+/data/
+/backups/
+/secrets/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.pem
+*.key
+
+# 浏览器运行产物；e2e/snapshots 是需要提交的固定验收基线。
+/test-results/
+/playwright-report/
+/playwright/.cache/

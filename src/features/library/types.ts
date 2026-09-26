@@ -1,50 +1,5 @@
-import type { AppLocale } from '@/features/i18n';
-
-export interface LocalizedText {
-  'zh-CN'?: string;
-  'zh-TW'?: string;
-  'en-US'?: string;
-  'ja-JP'?: string;
-}
-
-export interface LocalizedTextList {
-  'zh-CN'?: string[];
-  'zh-TW'?: string[];
-  'en-US'?: string[];
-  'ja-JP'?: string[];
-}
-
-export interface AnimeRecord {
-  id: string;
-  title: string | LocalizedText;
-  coverUrl: string;
-  summary?: string | LocalizedText;
-  tags?: string[] | LocalizedTextList;
-}
-
-export interface SceneRecord {
-  id: string;
-  animeId: string;
-  title?: string | LocalizedText;
-  imageUrl: string;
-  thumbUrl?: string;
-  imageAlt?: string | LocalizedText;
-  descriptionPath?: string;
-  descriptionPathByLocale?: Partial<Record<AppLocale, string>>;
-  description?: string | LocalizedText;
-  tags?: string[] | LocalizedTextList;
-  episode?: string | number | LocalizedText;
-  createdAt?: string;
-  updatedAt?: string;
-  order?: number;
-}
-
-export interface ContentIndex {
-  animes: AnimeRecord[];
-  scenes: SceneRecord[];
-}
-
 export interface Anime {
+  sceneCount?: number;
   id: string;
   title: string;
   coverUrl: string;

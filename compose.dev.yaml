@@ -1,0 +1,19 @@
+# 仅显式传入 -f compose.yaml -f compose.dev.yaml 时启用开发服务。
+services:
+  web:
+    build:
+      target: development
+    command: ['pnpm', 'dev', '--host', '0.0.0.0', '--port', '80']
+    environment:
+      API_PROXY_TARGET: http://api:8000
+    volumes:
+      - ./src:/app/src:ro
+      - ./public:/app/public:ro
+      - ./index.html:/app/index.html:ro
+      - ./vite.config.ts:/app/vite.config.ts:ro
+  api:
+    # 开发模式需要先通过生产默认启动或显式 alembic 命令初始化数据卷。
+    command: ['uvicorn', 'app.main:app', '--host', '0.0.0.0', '--port', '8000', '--reload']
+    volumes:
+      - ./backend/app:/app/app:ro
+      - ./backend/migrations:/app/migrations:ro
